@@ -5,6 +5,15 @@ Through a web browser, users can turn GPIO-connected devices such as LEDs on and
 
 ---
 
+## result
+
+
+https://github.com/user-attachments/assets/bbaebdf2-2675-40c3-b955-7cf1aa6b2753
+
+
+
+
+
 ## 🛠️ Development Environment
 
 - **Hardware**: Raspberry Pi
@@ -130,81 +139,3 @@ if __name__ == "__main__":
 ```
 
 ---
-
-## 🚀 How to Run
-
-### 1. Install Required Packages
-
-```bash
-sudo apt update
-sudo apt install python3-flask python3-rpi.gpio -y
-```
-
-Or install Flask with pip:
-
-```bash
-pip install flask
-```
-
----
-
-### 2. Create the Project Files
-
-Create the following structure:
-
-```text
-project/
-├── app.py
-└── templates/
-    └── main.html
-```
-
-Place the Python code in `app.py` and the HTML template in `templates/main.html`.
-
----
-
-### 3. Run the Flask Server
-
-Because the server uses port 80, run it with administrator privileges.
-
-```bash
-sudo python3 app.py
-```
-
----
-
-### 4. Access the Web Page
-
-Open a web browser and enter the Raspberry Pi IP address.
-
-```text
-http://<Raspberry-Pi-IP>
-```
-
-Example:
-
-```text
-http://192.168.0.10
-```
-
----
-
-## ✅ Result
-
-The web page displays the current state of each GPIO pin.  
-Users can click the button to turn each GPIO-connected device on or off.
-
-- If the GPIO pin is currently **LOW**, the page shows a **Turn on** button.
-- If the GPIO pin is currently **HIGH**, the page shows a **Turn off** button.
-
-This project demonstrates how a Raspberry Pi can be used as a simple IoT web server for controlling hardware devices through a browser.
-
----
-
-## ⚠️ Notes
-
-- The app uses **BCM pin numbering**, not physical pin numbering.
-- Make sure the selected GPIO pins are connected correctly.
-- Use resistors when connecting LEDs.
-- Running on port 80 requires `sudo`.
-- Always call `GPIO.cleanup()` when the program exits to safely release GPIO resources.
